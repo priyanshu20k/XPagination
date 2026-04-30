@@ -1,7 +1,5 @@
 const Post = ({ posts, loading }) => {
-  if (loading) {
-    return <h1>Loading...</h1>;
-  }
+  if (loading) return <h1>Loading...</h1>;
 
   return (
     <div className="table-container">
@@ -15,12 +13,12 @@ const Post = ({ posts, loading }) => {
           </tr>
         </thead>
         <tbody>
-          {posts.map(({ id, name, email, role }) => (
-            <tr key={id}>
-              <td>{id}</td>
-              <td>{name}</td>
-              <td>{email}</td>
-              <td>{role}</td>
+          {posts.map((user) => (
+            <tr key={user.id}>
+              <td>{user.id}</td>
+              <td>{user.name}</td>
+              <td>{user.email}</td>
+              <td>{user.role}</td>
             </tr>
           ))}
         </tbody>

@@ -14,28 +14,15 @@ const Pagination = ({ usersPerPage, totalUsers, paginate, currentPage }) => {
   };
 
   return (
-    <nav className="pagination-container">
-      <button
-        onClick={handlePrevious}
-        disabled={currentPage === 1}
-        className="pagination-button"
-      >
+    <div className="pagination-container">
+      <button onClick={handlePrevious} className="pagination-button">
         Previous
       </button>
-
-      {/* Showing the current page number as specified in your logic */}
-      <button className="pagination-button current-page" aria-current="page">
-        {currentPage}
-      </button>
-
-      <button
-        onClick={handleNext}
-        disabled={currentPage === totalPages}
-        className="pagination-button"
-      >
+      <div className="page-number">{currentPage}</div>
+      <button onClick={handleNext} className="pagination-button">
         Next
       </button>
-    </nav>
+    </div>
   );
 };
 

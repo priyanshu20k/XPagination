@@ -10,33 +10,23 @@ const App = () => {
   const [usersPerPage] = useState(10);
 
   useEffect(() => {
-    // React 19 best practice: keep async logic stable
     const fetchData = async () => {
       setLoading(true);
       try {
-        const API_URL =
-          "https://geektrust.s3-ap-southeast-1.amazonaws.com/adminui-problem/members.json";
-
+        const API_URL = "https://geektrust.s3-ap-southeast-1.amazonaws.com/adminui-problem/members.json";
         const response = await fetch(API_URL);
-        
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
-        }
-
+        if (!response.ok) throw new Error();
         const res = await response.json();
         setUserData(res);
       } catch (err) {
         alert("failed to fetch data");
-        console.error(err);
       } finally {
         setLoading(false);
       }
     };
-    
     fetchData();
   }, []);
 
-  // Pagination Logic
   const indexOfLastUser = currentPage * usersPerPage;
   const indexOfFirstUser = indexOfLastUser - usersPerPage;
   const currentUsers = userData.slice(indexOfFirstUser, indexOfLastUser);
@@ -46,7 +36,6 @@ const App = () => {
   return (
     <div className="main">
       <h1>Employee Data Table</h1>
-      {/* Ensure Post component handles the 'posts' prop name correctly */}
       <Post loading={loading} posts={currentUsers} />
       <Pagination
         usersPerPage={usersPerPage}
