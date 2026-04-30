@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import Post from "./components/Post";
-import Pagination from "./components/Pagination";
+import Post from "./Components/Post";
+import Pagination from "./Components/Pagination";
 
 const App = () => {
   const [userData, setUserData] = useState([]);
