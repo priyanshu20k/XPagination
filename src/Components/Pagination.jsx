@@ -15,11 +15,11 @@ const Pagination = ({ usersPerPage, totalUsers, paginate, currentPage }) => {
 
   return (
     <div className="pagination-container">
-      <button onClick={handlePrevious} className="pagination-button">
+      <button onClick={handlePrevious} disabled={currentPage === 1} className="pagination-button">
         Previous
       </button>
       <div className="page-number">{currentPage}</div>
-      <button onClick={handleNext} className="pagination-button">
+      <button onClick={handleNext} disabled={currentPage === totalPages || totalPages === 0} className="pagination-button">
         Next
       </button>
     </div>

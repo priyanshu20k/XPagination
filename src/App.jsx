@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import Post from "./Components/Post";
-import Pagination from "./Components/Pagination";
+import Post from "./components/Post";
+import Pagination from "./components/Pagination";
 
 const App = () => {
   const [userData, setUserData] = useState([]);
@@ -29,7 +29,8 @@ const App = () => {
 
   const indexOfLastUser = currentPage * usersPerPage;
   const indexOfFirstUser = indexOfLastUser - usersPerPage;
-  const currentUsers = userData.slice(indexOfFirstUser, indexOfLastUser);
+  // Safer slicing to prevent errors during initial render
+  const currentUsers = (userData || []).slice(indexOfFirstUser, indexOfLastUser);
 
   const paginate = (pageNumber) => setCurrentPage(pageNumber);
 

@@ -1,5 +1,8 @@
 const Post = ({ posts, loading }) => {
-  if (loading) return <h1>Loading...</h1>;
+  // Requirement: Display loading state while fetching data
+  if (loading) {
+    return <h1>Loading...</h1>;
+  }
 
   return (
     <div className="table-container">
@@ -13,7 +16,8 @@ const Post = ({ posts, loading }) => {
           </tr>
         </thead>
         <tbody>
-          {posts.map((user) => (
+          {/* Defensive mapping: handle cases where posts might be undefined */}
+          {(posts || []).map((user) => (
             <tr key={user.id}>
               <td>{user.id}</td>
               <td>{user.name}</td>
